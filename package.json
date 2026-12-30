@@ -19,22 +19,22 @@
     "url": "https://github.com/mepheser/sanity-plugin-github-deploy/issues"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   },
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
   "browserslist": "extends @sanity/browserslist-config",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -42,7 +42,7 @@
     "src"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "scripts": {
     "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
@@ -52,32 +52,33 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
+    "@sanity/icons": "^3.7.4",
     "@sanity/incompatible-plugin": "^1.0.4",
+    "@sanity/ui": "^2.10.10",
     "swr": "^2.4.1"
   },
   "devDependencies": {
     "@sanity/browserslist-config": "^1.0.5",
-    "@sanity/icons": "^3.7.4",
-    "@sanity/pkg-utils": "^10.4.5",
-    "@sanity/plugin-kit": "^4.0.20",
-    "@sanity/ui": "^2.10.10",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
     "@types/react": "^19",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "sanity": "^3.63.0",
-    "styled-components": "^6.1.15",
-    "typescript": "^5.7.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^18 || ^19",
-    "react-dom": "^18 || ^19",
-    "sanity": "^3.0.0 || ^5.0.0",
-    "styled-components": "^6.1.0"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "sanityPlugin": {
     "verifyPackage": {
-      "moduleType": false,
-      "eslintImports": false
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
     }
   }
 }

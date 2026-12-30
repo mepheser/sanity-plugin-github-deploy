@@ -2,7 +2,7 @@ import { defineConfig } from "@sanity/pkg-utils";
 
 export default defineConfig({
   tsconfig: "tsconfig.json",
-  extract: {
+  tsdoc: {
     rules: {
       "ae-missing-release-tag": "warn",
     },

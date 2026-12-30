@@ -2,7 +2,7 @@
 
 ## What This Is
 
-`sanity-plugin-github-deploy` is a Sanity Studio v3 plugin that adds a "Deploy" tool tab for triggering and monitoring GitHub Actions workflow dispatches. It was extracted from the `website-venedigerau` monorepo (`apps/studio/plugins/deploy-tool/`) into a standalone, publishable npm package.
+`sanity-plugin-github-deploy` is a Sanity Studio v6 and v7 plugin that adds a "Deploy" tool tab for triggering and monitoring GitHub Actions workflow dispatches. It was extracted from the `website-venedigerau` monorepo (`apps/studio/plugins/deploy-tool/`) into a standalone, publishable npm package.
 
 ## Architecture
 
@@ -31,9 +31,9 @@ src/
 
 ## Dependencies
 
-- **Runtime**: `swr` (data fetching), `@sanity/incompatible-plugin` (v2 guard)
+- **Runtime**: `swr` (data fetching), `@sanity/ui`, `@sanity/icons`, `@sanity/incompatible-plugin` (v2 guard)
 - **Peer**: `react`, `react-dom`, `sanity`, `styled-components`
-- **Dev/Build**: `@sanity/pkg-utils`, `@sanity/plugin-kit`, `@sanity/ui`, `@sanity/icons`, `typescript`
+- **Dev/Build**: `@sanity/pkg-utils`, `@sanity/plugin-kit`, `typescript`
 
 ## Build & Dev
 
@@ -42,12 +42,12 @@ src/
 - Watch: `npm run watch`
 - Clean: `npm run clean`
 - Output dir: `dist/` (not `lib/`)
-- Node >= 18 required
+- Node >= 22.12 required
 
 ## Code Style
 
 - Prettier config in `.prettierrc`: no semicolons, single quotes, no bracket spacing, print width 200
-- TypeScript: strict, `jsx: "preserve"`, `module: "preserve"`, `noEmit: true`
+- TypeScript: strict, `jsx: "react-jsx"`, `module: "preserve"`, `noEmit: true`
 - UI uses `@sanity/ui` components (Card, Stack, Flex, Badge, Button, Text)
 
 ## Plugin Packaging
